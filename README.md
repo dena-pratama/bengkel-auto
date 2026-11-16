@@ -389,8 +389,9 @@ curl -X POST -H "Authorization: Bearer abk_..." https://<domain>/api/v1/ai/weekl
 | `npm run check:dashes` | Memastikan tidak ada tanda pisah panjang (em dash / en dash) di file yang di-track git |
 | `npm run build` | Build produksi Next.js |
 | `npm run test:db` | Menjalankan semua tes SQL di `supabase/tests/` terhadap `DATABASE_URL` (psql lewat image Docker `postgres:15-alpine`). Tes berjalan dalam transaksi + rollback, tidak meninggalkan data. |
-| `npm run test:e2e` | Uji koneksi Playwright ke Browserless (`PLAYWRIGHT_SERVICE_URL`, bawaan `ws://localhost:3003`) |
-| `npm run test:perf` | Audit performa halaman lewat Chrome DevTools Protocol (Browserless di `localhost:3003`) |
+| `npm run test:e2e` | Uji koneksi Playwright ke Browserless (`PLAYWRIGHT_SERVICE_URL`, bawaan `ws://browserless.localhost` atau `ws://localhost:3003`) |
+| `npm run test:perf` | Audit performa halaman lewat Chrome DevTools Protocol (Browserless) |
+| `npm run test:browserless` | Uji menyeluruh Browserless (kesehatan API REST, render PDF dokumen nota, dan otomasi Playwright CDP) |
 
 Tes database mencakup 19 suite: ai_analyst, attachments, audit_view, cashier, compat, customers, employee_management, finance, foundation, hide_cost, inventory, notifications, payroll, purchasing, sales_returns, service_orders, settings, stock_opname, tax.
 

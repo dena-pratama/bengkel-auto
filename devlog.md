@@ -1,3 +1,19 @@
+## [0.56.1] - 2026-11-16
+
+### Added - Pengujian Browserless di Coolify Lokal dan Shortcut Perintah
+- Seluruh skrip uji browser (`scripts/test-playwright.mjs`, `scripts/uji-performa-cdp.mjs`, `scripts/uji-lengkap-browserless.mjs`) kini otomatis mendeteksi kontainer Browserless yang berjalan di Coolify lokal (`ws://browserless.localhost?token=...` dan `http://browserless.localhost`), sekaligus fleksibel menerima variabel environment (`PLAYWRIGHT_SERVICE_URL`, `BROWSERLESS_HTTP_URL`, `BROWSERLESS_TOKEN`) untuk pipeline CI/CD GitHub Actions.
+- Menambahkan shortcut perintah baru `npm run test:browserless` di `package.json` untuk pengujian menyeluruh: cek status beban mesin, pencetakan nota PDF via API REST, dan otomasi navigasi Playwright CDP.
+- Hasil pengujian terhadap kontainer Browserless di Coolify (`browserless-pir2nkftmjxuv9aicf3qooor`):
+  - API Health: Status 200 OK (CPU 1%, Memori 11%, Max Concurrent: 10).
+  - Generate PDF Dokumen: Berhasil mencetak nota servis 32.306 bytes via REST API.
+  - Playwright E2E: Berhasil terhubung via CDP dalam 545ms, membaca DOM dokumen, dan membuat tangkapan layar.
+  - Audit Performa CDP: Beban layout CPU 31ms, alokasi memori JS 1.03 MB (sangat efisien).
+
+### File terdampak
+`scripts/test-playwright.mjs`, `scripts/uji-performa-cdp.mjs`, `scripts/uji-lengkap-browserless.mjs`, `package.json`, `README.md`, `devlog.md`, `fitur.md`, `VERSION`
+
+---
+
 ## [0.56.0] - 2026-11-16
 
 ### Changed - Redesain AI Analyst Lebih Bersih, Terstruktur, dan Sederhana

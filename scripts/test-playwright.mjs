@@ -1,6 +1,9 @@
 import { chromium } from "playwright-core";
 
-const WS_ENDPOINT = process.env.PLAYWRIGHT_SERVICE_URL || "ws://localhost:3003?token=OwLKBycPOkV3ruAoItR871NfQnBauY9w";
+const TOKEN = process.env.BROWSERLESS_TOKEN || "OwLKBycPOkV3ruAoItR871NfQnBauY9w";
+const WS_ENDPOINT =
+  process.env.PLAYWRIGHT_SERVICE_URL ||
+  `ws://browserless.localhost?token=${TOKEN}`;
 
 async function run() {
   console.log(`Menghubungkan Playwright ke Browserless di: ${WS_ENDPOINT}`);

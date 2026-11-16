@@ -2,8 +2,10 @@ import fs from "fs";
 import path from "path";
 import { chromium } from "playwright-core";
 
-const TOKEN = "OwLKBycPOkV3ruAoItR871NfQnBauY9w";
-const WS_ENDPOINT = `ws://localhost:3003?token=${TOKEN}`;
+const TOKEN = process.env.BROWSERLESS_TOKEN || "OwLKBycPOkV3ruAoItR871NfQnBauY9w";
+const WS_ENDPOINT =
+  process.env.PLAYWRIGHT_SERVICE_URL ||
+  `ws://browserless.localhost?token=${TOKEN}`;
 
 // Mock halaman dashboard operasional bengkel AutoMobi dengan tabel dan kartu metrik
 const dashboardHtml = `
