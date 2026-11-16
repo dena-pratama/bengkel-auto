@@ -1,6 +1,6 @@
 # Daftar Fitur Bengkel Mobil App
 
-Status: ⬜ Belum · 🟨 Proses · ✅ Selesai · Versi saat ini: **0.55.1**
+Status: ⬜ Belum · 🟨 Proses · ✅ Selesai · Versi saat ini: **0.56.0**
 
 ## Fondasi
 | Fitur | Status | Versi |

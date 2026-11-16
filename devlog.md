@@ -1,3 +1,28 @@
+## [0.56.0] - 2026-11-16
+
+### Changed - Redesain AI Analyst Lebih Bersih, Terstruktur, dan Sederhana
+- Antarmuka AI Analyst dirombak total melalui `src/app/(app)/ai/_components/ai-view.tsx` untuk menyederhanakan pengaturan dan memperjelas insight serta indikator bisnis:
+  - **Sistem Tab Bersih (3 Tab)**: Memisahkan tampilan bisnis dari kerumitan teknis:
+    1. *Skor dan Insight Bisnis*: Hero skor kesehatan bisnis (0-100), status radar kesehatan, 9 indikator kinerja yang dikelompokkan ke 4 pilar bisnis, dan 4 kartu insight mingguan beraksen warna.
+    2. *Tanya AI*: Asisten tanya jawab AI interaktif dengan 5 tombol cepat (Quick Prompt Chips), pemilih penyedia AI (Claude, GPT, Gemini, OpenRouter) dengan label ramah, serta riwayat tanya jawab bersih.
+    3. *Integrasi dan Log*: Pengaturan token MCP Claude Desktop disederhanakan menjadi panduan 3 langkah praktis dengan tombol salin konfigurasi JSON satu klik, ditambah daftar riwayat pemanggilan tool dengan label bahasa Indonesia (`TOOL_NAMES`) yang mudah dipahami.
+  - **Indikator Bisnis Nyata (4 Pilar)**: 9 variabel kesehatan bisnis dari database (`gross_margin`, `net_margin`, `revenue_growth`, `cash_runway`, `receivable_quality`, `inventory_turnover`, `dead_stock`, `retention`, `discipline`) kini menampilkan nilai aktual dan satuan secara jelas (angka tebal tabular), batas ambang aman/target, badge status (Sehat, Perhatian, Kritis), serta catatan kondisi terkini tanpa teks terpotong. Pilar terbagi menjadi: Keuangan, Kas dan Likuiditas, Stok Barang, serta Operasional dan Pelanggan.
+  - **Kartu Insight Mingguan Beraksen**: 4 kategori insight (Peningkatan Positif, Perhatian dan Risiko, Rekomendasi Tindakan, Pengingat) disajikan dalam kartu beraksen warna harmonis (hijau zamrud, amber, biru, dan ungu) dengan poin ringkasan yang mudah dibaca pemilik bengkel.
+- `src/app/(app)/ai/page.tsx`: Disederhanakan menjadi Server Component bersih yang memuat data secara paralel dan merender `AiView`.
+- `src/app/(app)/ai/_components/client.tsx`: Dihapus dan digantikan sepenuhnya oleh `ai-view.tsx`.
+- `src/app/dev/preview/ai/page.tsx`: Diperbarui dengan mock data 9 indikator lengkap (nilai, unit, rule, state) dan merender `AiView` via alias `@/app/(app)/ai/_components/ai-view`.
+
+### Verifikasi
+- `npm run check:dashes`: Lolos tanpa em dash atau en dash.
+- `npx eslint "src/**/*.{ts,tsx}"`: Lolos (0 error, 0 warning).
+- `npx tsc --noEmit`: Lolos tanpa galat tipe.
+- `npm run build`: Kompilasi Next.js berhasil untuk seluruh rute (exit code 0).
+
+### File terdampak
+`src/app/(app)/ai/_components/ai-view.tsx` (baru), `src/app/(app)/ai/_components/client.tsx` (dihapus), `src/app/(app)/ai/page.tsx`, `src/app/dev/preview/ai/page.tsx`, `devlog.md`, `fitur.md`, `VERSION`, `package.json`
+
+---
+
 ## [0.55.1] - 2026-11-06
 
 ### Added - README.md Lengkap
